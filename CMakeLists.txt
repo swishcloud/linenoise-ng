@@ -1,10 +1,8 @@
 # -*- mode: CMAKE; -*-
 
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 2.6...3.10.0) 
 
 project(linenoise)
-
-set(CMAKE_BINARY_DIR "${CMAKE_SOURCE_DIR}/build")
 
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE string "Choose the type of build, options are: None Debug Release RelWithDebInfo MinSizeRel." FORCE)
@@ -89,6 +87,7 @@ install(TARGETS linenoise DESTINATION lib)
 # headers
 install(FILES include/linenoise.h DESTINATION include)
 
+if(NOT ${CMAKE_SYSTEM_NAME} MATCHES "iOS")
 # build example
 add_executable(
   example
@@ -99,6 +98,7 @@ target_link_libraries(
   example
   linenoise
 )
+endif()
 
 # packaging
 include(CPack)
